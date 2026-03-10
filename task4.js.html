@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stackly JS Practice</title>
+</head>
+<body>
+    <h1>JavaScript Practice Results</h1>
+    <p>Right-click this page, select <strong>Inspect</strong>, and click the <strong>Console</strong> tab to see the output.</p>
+
+    <script>
+        // FUNCTIONS 
+        function greetUser(name) {
+            console.log(`Welcome to Stackly, ${name}`);
+        }
+        greetUser("Student");
+
+
+        function calculateSalary(basic, bonus) {
+            return basic + bonus;
+        }
+        console.log("2. Total Salary:", calculateSalary(10000, 2000));
+
+        
+        function checkEvenOdd(num) {
+            return num % 2 === 0 ? 'Even' : 'Odd';
+        }
+        console.log("3. Is 10 Even or Odd?:", checkEvenOdd(10));
+
+    
+        function findMax(a, b, c) {
+            return Math.max(a, b, c);
+        }
+        console.log("4. Largest Number (10, 50, 20):", findMax(10, 50, 20));
+
+        
+        function calculateGST(price) {
+            return price + (price * 0.18);
+        }
+        console.log("5. Price with 18% GST:", calculateGST(1000));
+
+    
+        function login(username, password) {
+            return username === 'admin' && password === '1234';
+        }
+        console.log("6. Login Attempt (admin/1234):", login('admin', '1234'));
+
+
+        // DEFAULT PARAMETER
+
+        function createEmployee(name, role = 'Trainee') {
+            console.log(`7. Employee: ${name}, Role: ${role}`);
+        }
+        createEmployee("Alice"); // Uses default
+        createEmployee("Bob", "Developer"); // Overrides default
+
+
+        function calculateDiscount(price, discount = 10) {
+            return price - (price * (discount / 100));
+        }
+        console.log("8. Price after 10% discount:", calculateDiscount(200));
+
+
+        function orderFood(item, quantity = 1) {
+            console.log(`9. Ordered: ${quantity} x ${item}`);
+        }
+        orderFood("KFC");
+
+
+        //  3. SCOPE (10–12) 
+
+        const company = 'Stackly'; 
+        function showCompany() {
+            console.log("10. Accessing global variable inside function:", company);
+        }
+        showCompany();
+
+        
+        console.log("11. Testing Block Scope:");
+        if (true) {
+            var globalVar = "I am a 'var' (not block-scoped)";
+            let blockLet = "I am a 'let' (block-scoped)";
+            const blockConst = "I am a 'const' (block-scoped)";
+            console.log("   Inside block:", blockLet);
+        }
+        console.log("   Outside block (var works):", globalVar);
+
+        // 12. Function Scope
+        function privateScope() {
+            let secret = "This is hidden inside the function";
+            console.log("12. Inside function:", secret);
+        }
+        privateScope();
+        
+
+        //  Hoisting 
+        console.log("Var before declaration:", hoistedVar); 
+        var hoistedVar = "I am hoisted";
+
+        // 14. Let Hoisting (Would cause Error, so we wrap in try-catch)
+        try {
+            console.log(hoistedLet);
+        } catch (e) {
+            console.log("Let before declaration: Error! (Temporal Dead Zone)");
+        }
+        let hoistedLet = "I am NOT hoisted";
+
+        // 15. Function Hoisting (Works!)
+        hoistedFunction();
+        function hoistedFunction() {
+            console.log("Function called before declaration works!");
+        }
+
+    
+
+        //Function type
+        function namedExample() {
+            console.log("Named Function Example");
+        }
+        namedExample();
+
+        // 17. Anonymous Function
+        const multiply = function(x, y) {
+            return x * y;
+        };
+        console.log("Multiply (Anonymous):", multiply(5, 4));
+
+        // 18. Arrow Function
+        const square = (n) => n * n;
+        console.log("Square (Arrow):", square(9));
+
+    
+
+        // Callback& Higher oder function
+        function processData(callback) {
+            console.log("Processing...");
+            callback();
+        }
+        processData(() => console.log("Callback executed!"));
+
+        // 20. calculate with operation callback
+        function calculate(a, b, operation) {
+            return operation(a, b);
+        }
+        const add = (a, b) => a + b;
+        console.log("Calculate Add:", calculate(10, 5, add));
+
+        // 21. Callback after calculation
+        function doMath(num, callback) {
+            let res = num * 2;
+            console.log("Result is:", res);
+            callback();
+        }
+        doMath(5, () => console.log("Task Completed"));
+
+        // 22. Accept callback and print user data
+        function getUserData(callback) {
+            const user = { name: "Gemini", role: "AI" };
+            callback(user);
+        }
+        getUserData((data) => console.log("User Data:", data.name, "-", data.role))
+
+
+        // Currying
+        try {
+    const add = a => b => c => a + b + c;
+    const multiply = a => b => c => a * b * c;
+
+    console.log("Addition Test:", add(1)(2)(3));       
+    console.log("Multiplication Test:", multiply(2)(3)(4)); 
+} catch (err) {
+    console.error("The error is: ", err.message);
+}
+
+
+// IIfE
+(function() {
+    console.log('Website Loaded');
+})();
+
+// 2. IIFE that calculates discount price
+const discountedPrice = (function(price, discount) {
+    return price - (price * discount / 100);
+})(1000, 10); // Example: 10% off 1000
+
+console.log(discountedPrice); 
+
+
+//Genertor function
+// 1. Generator that yields 3 random discount coupons
+function* couponGenerator() {
+    for (let i = 0; i < 3; i++) {
+        yield `SAVE${Math.floor(Math.random() * 100)}`;
+    }
+}
+const coupons = couponGenerator();
+console.log(coupons.next().value); // e.g., SAVE42
+
+// 2. Generator that yields 3 motivational messages
+function* motivationGenerator() {
+    yield "Keep coding, you're doing great!";
+    yield "Bugs are just unexpected learning opportunities.";
+    yield "Consistent progress beats perfection.";
+}
+const messages = motivationGenerator();
+for (const msg of messages) {
+    console.log(msg);
+}
+
+//Spread Operator
+// 1. Merge two arrays
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+const mergedArray = [...arr1, ...arr2];
+console.log(mergedArray); 
+
+// 2. Clone an array
+const original = [10, 20, 30];
+const clone = [...original];
+console.log(clone);
+
+// 3. Merge two objects
+const obj1 = { name: 'Dinesh' };
+const obj2 = { role: 'Developer' };
+const mergedObj = { ...obj1, ...obj2 };
+console.log(mergedObj); // { name: 'Dinesh', role: 'Developer' }
+
+
+// Rest Operator
+function sumAll(...numbers) {
+    return numbers.reduce((acc, curr) => acc + curr, 0);
+}
+console.log(sumAll(10, 20, 30)); 
+
+// 2. Print first argument and rest separately
+function showArgs(first, ...rest) {
+    console.log("First:", first);
+    console.log("Rest:", rest);
+}
+showArgs("Apple", "Banana", "orange", "mango");
+
+// 3. Function for total bill
+function calculateBill(...prices) {
+    return prices.reduce((total, price) => total + price, 0);
+}
+console.log("Total Bill:", calculateBill(299, 49, 150));
+
+
+// 1. Destructuring
+const [a, b, c, d] = [10, 20, 30, 40];
+console.log(a, b); 
+
+// 2. Destructure object
+const employee = { name: 'Dinesh', role: 'Developer', salary:700000 };
+const { name, role, salary } = employee;
+console.log(name, role); // Naveen Developer
+
+// 3. Extract first and last element
+const nums = [1, 2, 3, 4, 5];
+const [first, , , , last] = nums; 
+
+// const first = nums[0]; const last = nums[nums.length - 1];
+console.log(first, last); // 1, 5
+
+// 4. Destructure nested array
+const [x, y, [z, w]] = [1, 2, [3, 4]];
+console.log(z, w); // 3, 4
+
+
+// Array Manipulation
+let list = [1, 2, 3, 4, 5];
+
+list.push(6);      
+list.pop();       
+list.shift();     
+list.unshift(0);   
+console.log(list);
+
+// 2. Use splice() to replace 40, 50 with 4, 5
+let values = [1, 2, 3, 40, 50, 6];
+// Syntax: splice(startIndex, deleteCount, item1, item2, ...)
+values.splice(3, 2, 4, 5); 
+console.log(values); 
+
+    </script>
+</body>
+</html>
